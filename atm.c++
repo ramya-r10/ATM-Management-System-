@@ -4,10 +4,25 @@ using namespace std;
 class ATM {
 private:
     int balance;
+    int pin;
 
 public:
     ATM() {
         balance = 5000;
+        pin = 1234;   // Default PIN
+    }
+
+    bool verifyPin() {
+        int enteredPin;
+        cout << "Enter ATM PIN: ";
+        cin >> enteredPin;
+
+        if (enteredPin == pin) {
+            return true;
+        } else {
+            cout << "Incorrect PIN!" << endl;
+            return false;
+        }
     }
 
     void checkBalance() {
@@ -39,9 +54,13 @@ public:
 
 int main() {
     ATM atm;
-    int choice;
 
-    cout << "1. Check Balance" << endl;
+    if (!atm.verifyPin()) {
+        return 0;
+    }
+
+    int choice;
+    cout << "\n1. Check Balance" << endl;
     cout << "2. Deposit" << endl;
     cout << "3. Withdraw" << endl;
     cout << "Enter your choice: ";
